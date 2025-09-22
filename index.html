@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ເເຈກຂອງຂວັນລາງວັນ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fad243;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        textarea, input, button {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #06549d;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #06549d;
+        }
+        .winner {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+        .winner:nth-child(odd) {
+            background-color: #117ec2;
+        }
+        .winner:nth-child(even) {
+            background-color: #06549d;
+        }
+    </style>
+    <script>
+        let participants = [];
+
+        function addNames() {
+            let names = document.getElementById('names').value;
+            let nameList = names.split(/[\n,]+/).map(name => name.trim()).filter(name => name !== "");
+
+            nameList.forEach(name => {
+                if (!participants.includes(name)) {
+                    participants.push(name);
+                }
+            });
+
+            document.getElementById('names').value = '';
+            updateParticipants();
+        }
+
+        function updateParticipants() {
+            const list = document.getElementById('participant-list');
+            list.innerHTML = '';
+            participants.forEach(name => {
+                const li = document.createElement('li');
+                li.textContent = name;
+                list.appendChild(li);
+            });
+        }
+
+        function drawWinners() {
+            const numWinners = parseInt(document.getElementById('num-winners').value);
+            if (isNaN(numWinners) || numWinners <= 0) {
+                alert("ກະລຸນາໃສ່ຈຳນວນທີ່ຖືກຕ້ອງ");
+                return;
+            }
+
+            if (numWinners > participants.length) {
+                alert("ຈຳນວນຜູ້ຊະນະຕ້ອງບໍ່ເກີນລາຍຊື່ທີ່ມີ");
+                return;
+            }
+
+            const winners = [];
+            for (let i = 0; i < numWinners; i++) {
+                const winner = participants[Math.floor(Math.random() * participants.length)];
+                winners.push(winner);
+                participants = participants.filter(name => name !== winner);
+            }
+
+            displayWinners(winners);
+            updateParticipants();
+        }
+
+        function displayWinners(winners) {
+            const winnerContainer = document.getElementById('winners');
+            winnerContainer.innerHTML = '';
+
+            winners.forEach((name, index) => {
+                setTimeout(() => {
+                    const span = document.createElement('span');
+                    span.className = 'winner';
+                    span.textContent = name;
+                    winnerContainer.appendChild(span);
+                    
+                    setTimeout(() => {
+                        span.style.opacity = 1;
+                    }, 100);
+                }, index * 1000); // ໜ່ວງ 0.5 ວິ ຕໍ່ລາຍຊື່
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>🎉 ລະບົບ ສຸ່ມລາຍຊື່ ພະນັກງານ ສະຖາບັນສິນຊັບເມືອງເໜືອ 🎉</h1>
+
+    <label for="names">📌 ພິມລາຍຊື່ (ໃສ່ຄັ້ງລະຫຼາຍຄົນ ແຍກດ້ວຍ " , " ຫຼື ຂຶ້ນແຖວໃໝ່)</label>
+    <textarea id="names" rows="4" placeholder="ພິມລາຍຊື່ໃນນີ້..."></textarea>
+    <button onclick="addNames()">➕ ເພີ່ມລາຍຊື່</button>
+
+    <button onclick="drawWinners()">🎲 ສຸ່ມ</button>
+
+    <label for="num-winners">🏆 ເລືອກຈຳນວນຜູ້ຊະນະ:</label>
+    <input type="number" id="num-winners" min="1">
+    <h2>🎖️ ຜູ້ຈະໄດ້ຮັບລາງວັນ</h2>
+    <div id="winners"></div>
+    <style>
+        /* ສ້າງວົງລໍມູ້ນ */
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #06549d;
+            border-radius: 500%;
+            width: 500px;
+            height: 500px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+    
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    
+        /* ປັບ animation ສຳລັບຜູ້ຖືກສຸ່ມ */
+        .winner {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+    </style>
+    
+    <script>
+        function drawWinners() {
+            const numWinners = parseInt(document.getElementById('num-winners').value);
+            if (isNaN(numWinners) || numWinners <= 0) {
+                alert("ກະລຸນາໃສ່ຈຳນວນທີ່ຖືກຕ້ອງ");
+                return;
+            }
+    
+            if (numWinners > participants.length) {
+                alert("ຈຳນວນຜູ້ຊະນະຕ້ອງບໍ່ເກີນລາຍຊື່ທີ່ມີ");
+                return;
+            }
+    
+            document.getElementById('winners').innerHTML = '';
+            document.getElementById('loader').style.display = 'block';
+    
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+    
+                const winners = [];
+                for (let i = 0; i < numWinners; i++) {
+                    const index = Math.floor(Math.random() * participants.length);
+                    const winner = participants.splice(index, 1)[0];
+                    winners.push(winner);
+                }
+    
+                displayWinners(winners);
+                updateParticipants();
+                displayRemaining();
+            }, 2000); // 2 ວິນາທີໃນການສຸ່ມ
+        }
+    </script>
+    
+    <!-- ສະແດງວົງລໍມູ້ນ -->
+    <div id="loader" class="loader"></div>
+    <div id="winners"></div>
+    
+    
+    <h2>📋 ລາຍຊື່ຜູ້ຮ່ວມ</h2>
+    <ul id="participant-list"></ul>
+    <script>
+        function drawWinners() {
+            const numWinners = parseInt(document.getElementById('num-winners').value);
+            if (isNaN(numWinners) || numWinners <= 0) {
+                alert("ກະລຸນາໃສ່ຈຳນວນທີ່ຖືກຕ້ອງ");
+                return;
+            }
+    
+            if (numWinners > participants.length) {
+                alert("ຈຳນວນຜູ້ຊະນະຕ້ອງບໍ່ເກີນລາຍຊື່ທີ່ມີ");
+                return;
+            }
+    
+            // ສະແດງວົງລໍມູ້ນ
+            document.getElementById('winners').innerHTML = '';
+            document.getElementById('loader').style.display = 'block';
+            document.getElementById('participant-list').style.display = 'none';
+    
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+    
+                const winners = [];
+                for (let i = 0; i < numWinners; i++) {
+                    const index = Math.floor(Math.random() * participants.length);
+                    const winner = participants.splice(index, 1)[0];
+                    winners.push(winner);
+                }
+    
+                displayWinners(winners);
+    
+                // ສະແດງລາຍຊື່ທີ່ເຫຼືອຫຼັງຈາກ 3 ວິນາທີ
+                setTimeout(() => {
+                    updateParticipants();
+                    document.getElementById('participant-list').style.display = 'block';
+                }, 10000);
+            }, 3000);
+        }
+    </script>
+    
+    
+    
+
+</body>
+</html>
